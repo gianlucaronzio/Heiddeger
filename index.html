@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Martin Heidegger · La domanda sul senso dell'Essere</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --parchment:#f5f0e6;
+    --parchment-deep:#ece3d1;
+    --ink:#2b2620;
+    --ink-soft:#5a5145;
+    --red:#8b1a1a;
+    --red-soft:#8b1a1a1a;
+    --line:#d8cbb0;
+    --card:#fbf8f1;
+    --shadow: 0 6px 18px rgba(43,38,32,0.09);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--parchment);
+    color:var(--ink);
+    font-family:'Lora',serif;
+    line-height:1.7;
+    font-size:17px;
+  }
+  h1,h2,h3,h4,.display{
+    font-family:'Cinzel',serif;
+    font-weight:600;
+    letter-spacing:.02em;
+    color:var(--ink);
+  }
+  .keyword, .kw{color:var(--red); font-weight:600;}
+  a{color:var(--red);}
+  .container{max-width:1080px;margin:0 auto;padding:0 28px;}
+
+  /* NAV */
+  nav.topnav{
+    position:sticky; top:0; z-index:50;
+    background:rgba(245,240,230,0.94);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line);
+  }
+  .navwrap{
+    max-width:1080px;margin:0 auto;padding:14px 28px;
+    display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
+    position:relative;
+  }
+  .brand{
+    font-family:'Cinzel',serif; font-size:15px; letter-spacing:.08em;
+    color:var(--red); text-transform:uppercase; white-space:nowrap;
+  }
+  .navlinks{display:flex;gap:22px;flex-wrap:wrap;}
+  .navlinks a{
+    position:relative;
+    color:var(--ink-soft); text-decoration:none; font-size:14.5px;
+    font-family:'Lora',serif; border-bottom:1px solid transparent; padding-bottom:2px;
+    transition:.2s;
+  }
+  .navlinks a:hover{color:var(--red); border-bottom-color:var(--red);}
+  .navlinks a.active{color:var(--red); border-bottom-color:var(--red);}
+
+  /* Hamburger (mobile only) */
+  .navtoggle{
+    display:none; flex-direction:column; justify-content:center; gap:5px;
+    width:34px; height:34px; border:1px solid var(--line); border-radius:6px;
+    background:var(--card); cursor:pointer; padding:0; flex:none;
+  }
+  .navtoggle span{display:block; width:16px; height:2px; background:var(--red); margin:0 auto; transition:.25s;}
+  .navtoggle.open span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+  .navtoggle.open span:nth-child(2){opacity:0;}
+  .navtoggle.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+
+  /* HERO */
+  header.hero{
+    padding:78px 28px 60px; text-align:center;
+    background:
+      radial-gradient(ellipse at 50% -10%, rgba(139,26,26,0.06), transparent 60%),
+      var(--parchment);
+    border-bottom:1px solid var(--line);
+  }
+  .eyebrow{
+    font-family:'Cinzel',serif; font-size:12.5px; letter-spacing:.32em;
+    color:var(--red); text-transform:uppercase; margin-bottom:18px;
+  }
+  h1.title{font-size:clamp(2.1rem, 5vw, 3.4rem); margin:0 0 10px; line-height:1.15;}
+  .subtitle{
+    font-family:'Lora',serif; font-style:italic; color:var(--ink-soft);
+    font-size:1.15rem; max-width:640px; margin:0 auto 22px;
+  }
+  .datesbadge{
+    display:inline-flex; gap:10px; align-items:center; font-family:'Cinzel',serif;
+    font-size:13px; letter-spacing:.06em; color:var(--ink-soft);
+    border:1px solid var(--line); border-radius:999px; padding:8px 20px; background:var(--card);
+  }
+  .datesbadge .dot{width:5px;height:5px;border-radius:50%;background:var(--red);display:inline-block;}
+
+  section{padding:70px 0; border-bottom:1px solid var(--line);}
+  section:last-of-type{border-bottom:none;}
+  .sectiontag{
+    font-family:'Cinzel',serif; font-size:12px; letter-spacing:.28em; color:var(--red);
+    text-transform:uppercase; margin-bottom:10px;
+  }
+  h2.sectiontitle{font-size:clamp(1.6rem,3.2vw,2.3rem); margin:0 0 8px;}
+  .sectionintro{color:var(--ink-soft); max-width:720px; margin-bottom:42px; font-size:1.02rem;}
+
+  /* BIOGRAFIA TIMELINE */
+  .timeline{position:relative; padding-left:34px; border-left:2px solid var(--line);}
+  .tl-item{position:relative; padding-bottom:34px;}
+  .tl-item:last-child{padding-bottom:0;}
+  .tl-item::before{
+    content:''; position:absolute; left:-41px; top:4px; width:12px;height:12px;
+    background:var(--card); border:3px solid var(--red); border-radius:50%;
+  }
+  .tl-year{font-family:'Cinzel',serif; color:var(--red); font-size:15px; letter-spacing:.04em; margin-bottom:4px;}
+  .tl-text{color:var(--ink); font-size:.98rem;}
+  .tl-text strong{color:var(--ink);}
+
+  /* FONTI */
+  .grid-cards{display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:18px;}
+  .card{
+    background:var(--card); border:1px solid var(--line); border-radius:6px;
+    padding:22px 22px 20px; box-shadow:var(--shadow);
+  }
+  .card h4{margin:0 0 8px; font-size:1.02rem;}
+  .card p{margin:0 0 12px; font-size:.92rem; color:var(--ink-soft);}
+  .card a.link{font-size:.85rem; font-family:'Cinzel',serif; letter-spacing:.03em; text-decoration:none; border-bottom:1px solid var(--red);}
+
+  /* TEMI ACCORDION */
+  .accordion-item{
+    background:var(--card); border:1px solid var(--line); border-radius:6px; margin-bottom:14px;
+    overflow:hidden; box-shadow:var(--shadow);
+  }
+  .accordion-head{
+    display:flex; align-items:center; justify-content:space-between; gap:14px;
+    padding:20px 24px; cursor:pointer; user-select:none;
+  }
+  .accordion-head h3{margin:0; font-size:1.08rem; display:flex; align-items:center; gap:12px;}
+  .accordion-head .num{color:var(--red); font-family:'Cinzel',serif; font-size:.85rem;}
+  .accordion-head .chevron{
+    width:22px;height:22px; flex:none; position:relative; transition:transform .3s;
+  }
+  .accordion-head .chevron::before, .accordion-head .chevron::after{
+    content:''; position:absolute; background:var(--red); top:50%; left:50%;
+  }
+  .accordion-head .chevron::before{width:12px;height:2px; transform:translate(-50%,-50%);}
+  .accordion-head .chevron::after{width:2px;height:12px; transform:translate(-50%,-50%); transition:opacity .25s;}
+  .accordion-item.open .chevron::after{opacity:0;}
+  .accordion-item.open .accordion-head{border-bottom:1px solid var(--line);}
+  .accordion-body{max-height:0; overflow:hidden; transition:max-height .35s ease;}
+  .accordion-body-inner{padding:4px 24px 24px;}
+  .accordion-body-inner p{margin:0 0 12px; color:var(--ink); font-size:.97rem;}
+  .accordion-body-inner ul{margin:0 0 6px; padding-left:20px;}
+  .accordion-body-inner li{margin-bottom:6px; font-size:.95rem;}
+
+  /* TESTI ESEMPLARI */
+  .text-card{
+    background:var(--card); border:1px solid var(--line); border-left:4px solid var(--red);
+    border-radius:4px; padding:24px 26px; margin-bottom:20px; box-shadow:var(--shadow);
+  }
+  .text-card .work-title{font-family:'Cinzel',serif; font-size:1.05rem; margin:0 0 3px;}
+  .text-card .work-meta{font-size:.83rem; color:var(--ink-soft); font-style:italic; margin-bottom:14px;}
+  .text-card .passage{
+    font-style:italic; color:var(--ink); border-left:2px solid var(--line); padding-left:16px; margin:0 0 14px;
+    font-size:.97rem;
+  }
+  .text-card .comment{font-size:.93rem; color:var(--ink-soft); margin:0;}
+
+  /* TABELLE */
+  .table-wrap{overflow-x:auto; margin-bottom:48px; border:1px solid var(--line); border-radius:6px; box-shadow:var(--shadow);}
+  table{border-collapse:collapse; width:100%; min-width:560px; background:var(--card);}
+  thead th{
+    background:var(--red); color:var(--parchment); font-family:'Cinzel',serif;
+    font-size:.82rem; letter-spacing:.05em; text-transform:uppercase; padding:14px 16px; text-align:left;
+  }
+  tbody td{padding:13px 16px; border-bottom:1px solid var(--line); font-size:.92rem; vertical-align:top;}
+  tbody tr:last-child td{border-bottom:none;}
+  tbody tr:nth-child(even){background:rgba(139,26,26,0.03);}
+  tbody td:first-child{font-family:'Cinzel',serif; font-size:.85rem; color:var(--red); white-space:nowrap;}
+  .table-caption{font-family:'Cinzel',serif; font-size:.95rem; margin:0 0 12px; color:var(--ink-soft); letter-spacing:.02em;}
+
+  /* GLOSSARIO */
+  .search-box{
+    display:flex; align-items:center; gap:10px; background:var(--card); border:1px solid var(--line);
+    border-radius:999px; padding:12px 20px; margin-bottom:30px; box-shadow:var(--shadow);
+    max-width:420px;
+  }
+  .search-box input{
+    border:none; background:transparent; outline:none; font-family:'Lora',serif; font-size:.97rem;
+    color:var(--ink); flex:1;
+  }
+  .search-box svg{flex:none;}
+  #glossCount{font-size:.82rem; color:var(--ink-soft); margin-bottom:18px;}
+  .gloss-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:16px;}
+  .gloss-item{
+    background:var(--card); border:1px solid var(--line); border-radius:6px; padding:18px 20px;
+    box-shadow:var(--shadow);
+  }
+  .gloss-item dt{font-family:'Cinzel',serif; color:var(--red); font-size:.95rem; margin-bottom:6px;}
+  .gloss-item dd{margin:0; font-size:.9rem; color:var(--ink);}
+  .gloss-item.hidden{display:none;}
+  mark{background:rgba(139,26,26,0.18); color:var(--ink); padding:0 2px; border-radius:2px;}
+
+  footer{text-align:center; padding:40px 28px 60px; color:var(--ink-soft); font-size:.85rem;}
+  footer .sig{font-family:'Cinzel',serif; color:var(--red); letter-spacing:.06em; margin-top:6px;}
+
+  @media(max-width:640px){
+    .navtoggle{display:flex;}
+    .navlinks{
+      display:flex; flex-direction:column; gap:0;
+      position:absolute; top:100%; left:0; right:0;
+      background:var(--parchment); border-bottom:1px solid var(--line);
+      max-height:0; overflow:hidden; transition:max-height .3s ease;
+    }
+    .navlinks.open{max-height:400px;}
+    .navlinks a{
+      padding:14px 28px; border-bottom:1px solid var(--line); border-radius:0;
+    }
+    .navlinks a:hover, .navlinks a.active{border-bottom:1px solid var(--line); background:rgba(139,26,26,0.05);}
+    section{padding:50px 0;}
+  }
+</style>
+</head>
+<body>
+
+<nav class="topnav">
+  <div class="navwrap">
+    <div class="brand">M. Heidegger</div>
+    <div class="navlinks" id="navlinks">
+      <a href="#biografia" data-section="biografia">Biografia</a>
+      <a href="#fonti" data-section="fonti">Fonti</a>
+      <a href="#temi" data-section="temi">Temi</a>
+      <a href="#testi" data-section="testi">Testi</a>
+      <a href="#tabelle" data-section="tabelle">Tabelle</a>
+      <a href="#glossario" data-section="glossario">Glossario</a>
+    </div>
+    <button class="navtoggle" id="navtoggle" aria-label="Apri il menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="eyebrow">Ontologia fondamentale · 1889–1976</div>
+  <h1 class="title">Martin Heidegger</h1>
+  <p class="subtitle">La domanda sul senso dell'Essere, l'analitica dell'Esserci e il destino della metafisica occidentale</p>
+  <div class="datesbadge">Meßkirch, 26 settembre 1889 <span class="dot"></span> Meßkirch, 26 maggio 1976</div>
+</header>
+
+<section id="biografia">
+  <div class="container">
+    <div class="sectiontag">01 — Percorso biografico</div>
+    <h2 class="sectiontitle">Biografia</h2>
+    <p class="sectionintro">Da una formazione cattolica in una piccola cittadina della Germania meridionale alla cattedra di Friburgo, attraverso la rottura con la fenomenologia husserliana, il capolavoro del 1927, il compromesso col nazismo e il lungo, controverso silenzio del dopoguerra.</p>
+
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-year">1889</div>
+        <div class="tl-text">Nasce il 26 settembre a <strong>Meßkirch</strong>, nel Baden, figlio di un sacrestano e bottaio cattolico. L'ambiente familiare, modesto e fortemente religioso, segnerà a lungo la sua formazione.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">1903–1909</div>
+        <div class="tl-text">Frequenta i seminari cattolici di Costanza e Friburgo, avviato agli studi teologici in vista del sacerdozio; entra per breve tempo come novizio gesuita, ma ne esce quasi subito per motivi di salute.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">1909–1911</div>
+        <div class="tl-text">Si iscrive a teologia all'Università di Friburgo, per poi passare a filosofia, matematica e scienze naturali, abbandonando progressivamente il progetto di vita ecclesiastica.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">1913</div>
+        <div class="tl-text">Consegue il dottorato con una tesi sullo psicologismo nella logica, sotto la guida di Arthur Schneider.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">1915</div>
+        <div class="tl-text">Ottiene l'<em>Habilitation</em> con un lavoro sulla dottrina delle categorie e del significato in Duns Scoto, discusso con Heinrich Rickert.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">1917</div>
+        <div class="tl-text">Sposa <strong>Elfride Petri</strong>; matura nel frattempo un progressivo distacco dal "sistema del cattolicesimo", di cui scrive esplicitamente all'amico teologo Engelbert Krebs.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">1919</div>
+        <div class="tl-text">Diventa assistente di <strong>Edmund Husserl</strong> a Friburgo, entrando nel vivo del movimento fenomenologico di cui sarà per anni considerato l'erede più promettente.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">1923–1928</div>
+        <div class="tl-text">Insegna come professore straordinario a <strong>Marburgo</strong>. Sono gli anni della relazione con la giovane studentessa Hannah Arendt e della elaborazione decisiva di <em>Essere e tempo</em>.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">1927</div>
+        <div class="tl-text">Pubblica <em>Essere e tempo</em> (<em>Sein und Zeit</em>), dedicato a Husserl: l'opera, incompiuta, riformula da capo la <span class="kw">domanda sul senso dell'Essere</span> a partire dall'analitica esistenziale dell'Esserci.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">1928</div>
+        <div class="tl-text">Succede a Husserl sulla cattedra di filosofia dell'Università di Friburgo.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">1933</div>
+        <div class="tl-text">Il 21 aprile viene eletto Rettore dell'Università di Friburgo; il 1° maggio si iscrive al partito nazionalsocialista (NSDAP); il 27 maggio pronuncia il celebre discorso rettorale <em>L'autoaffermazione dell'università tedesca</em>.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">1934</div>
+        <div class="tl-text">Si dimette dal rettorato in aprile, dopo crescenti contrasti con le autorità di partito, ma resta iscritto al NSDAP fino alla fine della guerra.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">1935</div>
+        <div class="tl-text">Tiene il corso <em>Introduzione alla metafisica</em>, pubblicato solo nel 1953.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">1936–1938</div>
+        <div class="tl-text">Redige i <em>Contributi alla filosofia (Dall'evento)</em>, testo privato di svolta decisiva nel suo pensiero, pubblicato postumo solo nel 1989.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">1945–1951</div>
+        <div class="tl-text">La commissione di denazificazione francese gli vieta l'insegnamento; nel 1949 viene classificato come "Mitläufer" (simpatizzante non attivo); il divieto viene revocato nel 1951.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">1947</div>
+        <div class="tl-text">Pubblica la <em>Lettera sull'"umanismo"</em>, risposta a Jean Beaufret che segna pubblicamente la cosiddetta <span class="kw">Kehre</span> (svolta) del suo pensiero.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">1953</div>
+        <div class="tl-text">Ottiene lo status di professore emerito; pubblica <em>Introduzione alla metafisica</em> e la conferenza <em>La questione della tecnica</em>.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">1966</div>
+        <div class="tl-text">Concede un'intervista al settimanale <em>Der Spiegel</em> — <em>Ormai solo un dio ci può salvare</em> — con la clausola di pubblicazione postuma, che avverrà infatti solo nel 1976.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">1975</div>
+        <div class="tl-text">Esce il primo volume della <em>Gesamtausgabe</em> (Opera omnia) presso l'editore Vittorio Klostermann, progetto che Heidegger stesso pianifica nell'ordine di pubblicazione.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">1976</div>
+        <div class="tl-text">Muore il 26 maggio a Meßkirch, dove viene sepolto. Nello stesso anno esce l'intervista allo <em>Spiegel</em>.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="fonti">
+  <div class="container">
+    <div class="sectiontag">02 — Per approfondire</div>
+    <h2 class="sectiontitle">Fonti istituzionali</h2>
+    <p class="sectionintro">Riferimenti primari e autorevoli per la ricerca e l'approfondimento, utili anche per l'esposizione orale d'esame.</p>
+
+    <div class="grid-cards">
+      <div class="card">
+        <h4>Martin-Heidegger-Gesellschaft</h4>
+        <p>Società scientifica fondata nel 1985 a Meßkirch, città natale del filosofo, dedicata alla promozione della ricerca sul suo pensiero.</p>
+        <a class="link" href="https://www.heidegger-gesellschaft.de" target="_blank" rel="noopener">heidegger-gesellschaft.de</a>
+      </div>
+      <div class="card">
+        <h4>Deutsches Literaturarchiv Marbach</h4>
+        <p>L'archivio che conserva il Nachlass (lasciti manoscritti) di Heidegger, punto di riferimento filologico per l'edizione critica delle sue opere.</p>
+        <a class="link" href="https://www.dla-marbach.de" target="_blank" rel="noopener">dla-marbach.de</a>
+      </div>
+      <div class="card">
+        <h4>Verlag Vittorio Klostermann — Gesamtausgabe</h4>
+        <p>L'editore che pubblica dal 1975 l'edizione integrale delle opere di Heidegger (Gesamtausgabe), prevista in 102 volumi.</p>
+        <a class="link" href="https://www.klostermann.de" target="_blank" rel="noopener">klostermann.de</a>
+      </div>
+      <div class="card">
+        <h4>Stanford Encyclopedia of Philosophy</h4>
+        <p>Voce accademica di riferimento in lingua inglese, con bibliografia aggiornata e ricostruzione rigorosa delle fasi del pensiero heideggeriano.</p>
+        <a class="link" href="https://plato.stanford.edu" target="_blank" rel="noopener">plato.stanford.edu</a>
+      </div>
+      <div class="card">
+        <h4>Albert-Ludwigs-Universität Freiburg</h4>
+        <p>L'università dove Heidegger studiò, insegnò e fu rettore nel 1933-34, oggi custode di una parte della sua eredità istituzionale.</p>
+        <a class="link" href="https://www.uni-freiburg.de" target="_blank" rel="noopener">uni-freiburg.de</a>
+      </div>
+      <div class="card">
+        <h4>Treccani — Enciclopedia Italiana</h4>
+        <p>Voce enciclopedica di riferimento in lingua italiana, utile per un inquadramento storico-filosofico rapido e affidabile.</p>
+        <a class="link" href="https://www.treccani.it" target="_blank" rel="noopener">treccani.it</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="temi">
+  <div class="container">
+    <div class="sectiontag">03 — Concetti fondamentali</div>
+    <h2 class="sectiontitle">Temi caratteristici dell'opera</h2>
+    <p class="sectionintro">Otto nuclei concettuali attorno a cui ruota l'intera costruzione teorica heideggeriana. Clicca su ciascuna voce per approfondire.</p>
+
+    <div id="accordion">
+      <div class="accordion-item">
+        <div class="accordion-head">
+          <h3><span class="num">01</span> La domanda sul senso dell'Essere e la differenza ontologica</h3>
+          <div class="chevron"></div>
+        </div>
+        <div class="accordion-body">
+          <div class="accordion-body-inner">
+            <p>Heidegger apre <em>Essere e tempo</em> denunciando come la filosofia occidentale abbia da sempre dimenticato di porre la domanda più originaria: che cosa significa <span class="kw">Essere</span> (Sein)? Nel corso della storia questa domanda è stata sistematicamente confusa con quella, ben diversa, sull'ente (Seiende), cioè su ciò che è.</p>
+            <p>La <span class="kw">differenza ontologica</span> — la distinzione irriducibile tra l'Essere e gli enti — è il cardine di tutta la riflessione heideggeriana: l'Essere non è mai un ente tra gli altri, per quanto sommo, ma la condizione stessa per cui qualcosa possa manifestarsi come ente.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <div class="accordion-head">
+          <h3><span class="num">02</span> L'Esserci (Dasein) e l'essere-nel-mondo</h3>
+          <div class="chevron"></div>
+        </div>
+        <div class="accordion-body">
+          <div class="accordion-body-inner">
+            <p>Per riaprire la domanda sull'Essere, Heidegger sceglie di interrogare l'unico ente per cui l'Essere è in questione: l'<span class="kw">Esserci</span> (Dasein), termine con cui designa l'essere umano non come soggetto isolato, ma come apertura costitutiva al senso.</p>
+            <p>L'Esserci è originariamente <span class="kw">essere-nel-mondo</span> (In-der-Welt-sein): non un io pensante separato da un mondo esterno da ricostruire, ma una struttura unitaria di coinvolgimento pratico e affettivo entro un contesto di significati già dato.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <div class="accordion-head">
+          <h3><span class="num">03</span> La Cura e le strutture esistenziali dell'Esserci</h3>
+          <div class="chevron"></div>
+        </div>
+        <div class="accordion-body">
+          <div class="accordion-body-inner">
+            <p>L'essere dell'Esserci è, nel suo complesso, <span class="kw">Cura</span> (Sorge): una struttura articolata in gettatezza, progetto ed essere-presso-le-cose, che precede e rende possibile ogni distinzione tra teoria e prassi.</p>
+            <p>Tre gli esistenziali fondamentali che la costituiscono: la <span class="kw">gettatezza</span> (Geworfenheit), il fatto di trovarsi già sempre in una situazione non scelta; la <span class="kw">comprensione</span> (Verstehen), l'aprirsi progettante verso possibilità future; il <span class="kw">discorso</span> (Rede), l'articolazione significante dell'esperienza, di cui il linguaggio parlato è solo una manifestazione.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <div class="accordion-head">
+          <h3><span class="num">04</span> Autenticità, angoscia ed essere-per-la-morte</h3>
+          <div class="chevron"></div>
+        </div>
+        <div class="accordion-body">
+          <div class="accordion-body-inner">
+            <p>Nella vita quotidiana l'Esserci tende a disperdersi nell'anonimato del <span class="kw">Si impersonale</span> (das Man), adeguandosi a ciò che "si fa" e "si dice", in una condizione di <span class="kw">inautenticità</span> e decadenza (Verfallenheit).</p>
+            <p>L'<span class="kw">angoscia</span> (Angst) — tonalità emotiva che, a differenza della paura, non ha un oggetto determinato — spalanca invece all'Esserci la propria finitudine radicale, rivelandogli il proprio <span class="kw">essere-per-la-morte</span> (Sein-zum-Tode) come possibilità più propria e ineludibile. Da qui può scaturire la <span class="kw">risolutezza</span> (Entschlossenheit), l'assunzione autentica della propria esistenza finita.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <div class="accordion-head">
+          <h3><span class="num">05</span> La Kehre e la storia dell'Essere</h3>
+          <div class="chevron"></div>
+        </div>
+        <div class="accordion-body">
+          <div class="accordion-body-inner">
+            <p>A partire dagli anni Trenta, il pensiero di Heidegger attraversa una <span class="kw">svolta</span> (Kehre): l'accento si sposta dall'analitica esistenziale dell'Esserci a una riflessione sulla <span class="kw">storia dell'Essere</span> (Seinsgeschichte), che si dà e si ritrae attraverso le diverse epoche del pensiero occidentale.</p>
+            <p>Il termine <span class="kw">Ereignis</span> (evento, evento-appropriazione) designa in questa fase l'accadere stesso dell'Essere che si dona e insieme si sottrae, mai riducibile a un ente o a un fondamento ultimo definitivamente afferrabile.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <div class="accordion-head">
+          <h3><span class="num">06</span> Linguaggio, poesia e pensiero</h3>
+          <div class="chevron"></div>
+        </div>
+        <div class="accordion-body">
+          <div class="accordion-body-inner">
+            <p>Nel pensiero tardo, il <span class="kw">linguaggio</span> non è più semplice strumento di comunicazione, ma viene definito la <span class="kw">casa dell'Essere</span>: è nel linguaggio che l'Essere si annuncia e l'uomo può abitarlo autenticamente come suo custode.</p>
+            <p>La <span class="kw">poesia</span>, in particolare quella di Hölderlin, diventa per Heidegger la forma di dire più prossima al pensiero autentico, capace di custodire il mistero del disvelamento (alétheia) senza ridurlo a mero concetto calcolabile.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <div class="accordion-head">
+          <h3><span class="num">07</span> La questione della tecnica</h3>
+          <div class="chevron"></div>
+        </div>
+        <div class="accordion-body">
+          <div class="accordion-body-inner">
+            <p>Nella celebre conferenza del 1953, Heidegger sostiene che l'essenza della <span class="kw">tecnica</span> moderna non è a sua volta qualcosa di tecnico, ma un modo storico-epocale in cui l'Essere si disvela: il <span class="kw">Gestell</span> (im-posizione, impianto), la messa a disposizione calcolante di ogni ente come pura "riserva" sfruttabile.</p>
+            <p>Contro il rischio di un pensiero puramente calcolante, Heidegger propone la via di un <span class="kw">pensiero meditante</span> (besinnliches Denken), capace di lasciare essere le cose invece di dominarle, e coltiva una relazione di <span class="kw">serenità distaccata</span> (Gelassenheit) verso la tecnica stessa.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <div class="accordion-head">
+          <h3><span class="num">08</span> Heidegger e il nazismo: il Rettorato e i Quaderni neri</h3>
+          <div class="chevron"></div>
+        </div>
+        <div class="accordion-body">
+          <div class="accordion-body-inner">
+            <p>Nel 1933 Heidegger accetta la carica di Rettore dell'Università di Friburgo e si iscrive al partito nazionalsocialista, pronunciando un discorso rettorale che lega, in modo oggi ampiamente controverso, il destino della filosofia tedesca a quello della "rivoluzione" in corso.</p>
+            <p>Si dimette già l'anno seguente, ma resta iscritto al partito fino al 1945 e, nel dopoguerra, mantiene un silenzio pubblico quasi totale sulla Shoah. La pubblicazione a partire dal 2014 dei cosiddetti <span class="kw">Quaderni neri</span> (Schwarze Hefte), appunti privati con passaggi antisemiti, ha riacceso un ampio e tuttora aperto dibattito storiografico e filosofico sul rapporto tra il suo pensiero e il regime nazista.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="testi">
+  <div class="container">
+    <div class="sectiontag">04 — Brani esemplari</div>
+    <h2 class="sectiontitle">Testi esemplari</h2>
+    <p class="sectionintro">Sintesi ragionate di passaggi centrali delle opere principali, utili come tracce per la lettura diretta dei testi integrali.</p>
+
+    <div class="text-card">
+      <p class="work-title">Essere e tempo</p>
+      <p class="work-meta">Sein und Zeit, 1927</p>
+      <p class="passage">Nell'introduzione Heidegger denuncia come la domanda sul senso dell'Essere sia caduta nell'oblio proprio perché ritenuta ovvia, e propone di riaprirla attraverso un'analitica esistenziale dell'Esserci, l'unico ente per cui il proprio essere è sempre già in questione.</p>
+      <p class="comment">Opera rimasta incompiuta rispetto al piano originario: pubblicata solo la prima delle due parti previste, resta il testo più influente della filosofia del Novecento.</p>
+    </div>
+
+    <div class="text-card">
+      <p class="work-title">Che cos'è metafisica?</p>
+      <p class="work-meta">Was ist Metaphysik?, 1929</p>
+      <p class="passage">Heidegger analizza l'esperienza dell'angoscia di fronte al Nulla, mostrando come essa non sia un'esperienza psicologica marginale ma la condizione che permette all'Esserci di cogliere per contrasto il senso stesso dell'essere degli enti nella loro totalità.</p>
+      <p class="comment">Prolusione tenuta all'Università di Friburgo, testo di cerniera tra la fase di Essere e tempo e gli sviluppi successivi.</p>
+    </div>
+
+    <div class="text-card">
+      <p class="work-title">L'origine dell'opera d'arte</p>
+      <p class="work-meta">Der Ursprung des Kunstwerkes, 1935-36</p>
+      <p class="passage">Attraverso l'analisi di un dipinto di Van Gogh e di un tempio greco, Heidegger sostiene che l'opera d'arte non rappresenta semplicemente qualcosa di già dato, ma è essa stessa un evento di verità: l'accadere di un disvelamento dell'Essere nel conflitto tra mondo e terra.</p>
+      <p class="comment">Testo cruciale per comprendere lo spostamento heideggeriano verso una concezione non soggettivistica dell'arte e della verità come alétheia.</p>
+    </div>
+
+    <div class="text-card">
+      <p class="work-title">Lettera sull'"umanismo"</p>
+      <p class="work-meta">Brief über den Humanismus, 1947</p>
+      <p class="passage">Rispondendo a una domanda del filosofo francese Jean Beaufret, Heidegger prende le distanze dall'esistenzialismo sartriano e da ogni umanismo tradizionale, ridefinendo l'uomo non come soggetto sovrano ma come "pastore dell'Essere", chiamato a custodirne la verità nel linguaggio.</p>
+      <p class="comment">Testo che rende pubblica la Kehre e segna il definitivo allontanamento dal lessico ancora esistenzialistico di Essere e tempo.</p>
+    </div>
+
+    <div class="text-card">
+      <p class="work-title">La questione della tecnica</p>
+      <p class="work-meta">Die Frage nach der Technik, conferenza del 1953</p>
+      <p class="passage">Heidegger distingue nettamente l'essenza della tecnica moderna dal semplice insieme degli strumenti tecnici, definendola come Gestell: un modo storico di disvelamento che riduce ogni ente, e infine l'uomo stesso, a pura riserva disponibile e calcolabile.</p>
+      <p class="comment">Testo fondativo di gran parte della successiva filosofia della tecnica, ancora oggi al centro del dibattito su ambiente, intelligenza artificiale e automazione.</p>
+    </div>
+  </div>
+</section>
+
+<section id="tabelle">
+  <div class="container">
+    <div class="sectiontag">05 — Confronti sinottici</div>
+    <h2 class="sectiontitle">Tabelle esplicative a doppia entrata</h2>
+    <p class="sectionintro">Tre strumenti di sintesi per fissare rapidamente relazioni e differenze tra concetti.</p>
+
+    <p class="table-caption">Tabella 1 — Heidegger e Husserl a confronto</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Aspetto</th><th>Edmund Husserl</th><th>Martin Heidegger</th></tr></thead>
+        <tbody>
+          <tr><td>Progetto filosofico</td><td>Fenomenologia trascendentale come scienza rigorosa della coscienza</td><td>Ontologia fondamentale come analitica esistenziale dell'Esserci</td></tr>
+          <tr><td>Punto di partenza</td><td>La coscienza intenzionale e i suoi vissuti (Erlebnisse)</td><td>L'Esserci come essere-nel-mondo, già sempre situato e coinvolto</td></tr>
+          <tr><td>Metodo</td><td>Epoché e riduzione fenomenologica</td><td>Analitica esistenziale e interpretazione ermeneutica</td></tr>
+          <tr><td>Rapporto soggetto-mondo</td><td>Il mondo è correlato costituito dalla coscienza</td><td>Il mondo è struttura originaria e costitutiva dell'Esserci stesso</td></tr>
+          <tr><td>Rapporto personale</td><td>Maestro di Heidegger a Friburgo dal 1919</td><td>Dedica a Husserl "Essere e tempo" (1927), poi se ne allontana</td></tr>
+          <tr><td>Esito storico</td><td>Isolato e perseguitato dalle leggi razziali naziste dal 1933</td><td>Succede a Husserl sulla cattedra, aderisce al nazismo nel 1933</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="table-caption">Tabella 2 — Esistenza autentica e inautentica</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Dimensione</th><th>Esistenza inautentica</th><th>Esistenza autentica</th></tr></thead>
+        <tbody>
+          <tr><td>Rapporto col Sé</td><td>Dispersione nell'anonimato del Si impersonale (das Man)</td><td>Assunzione consapevole della propria possibilità più propria</td></tr>
+          <tr><td>Rapporto con la morte</td><td>Rimozione e occultamento quotidiano della propria finitudine</td><td>Essere-per-la-morte come anticipazione consapevole del limite</td></tr>
+          <tr><td>Tonalità emotiva</td><td>Paura di fronte a minacce determinate del mondo circostante</td><td>Angoscia di fronte al Nulla e alla propria esistenza come tale</td></tr>
+          <tr><td>Rapporto col tempo</td><td>Assorbimento nel presente delle occupazioni quotidiane</td><td>Temporalità autentica, radicata nel progetto verso il futuro</td></tr>
+          <tr><td>Voce interiore</td><td>Silenzio o soffocamento della voce della coscienza (Gewissen)</td><td>Ascolto della chiamata della coscienza verso sé stessi</td></tr>
+          <tr><td>Atteggiamento risolutivo</td><td>Rinvio indefinito, chiacchiera, curiosità dispersiva</td><td>Risolutezza (Entschlossenheit) verso le proprie possibilità</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="table-caption">Tabella 3 — Opere principali in ordine cronologico</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Anno</th><th>Titolo italiano</th><th>Tema centrale</th></tr></thead>
+        <tbody>
+          <tr><td>1927</td><td>Essere e tempo</td><td>Analitica esistenziale dell'Esserci e domanda sul senso dell'Essere</td></tr>
+          <tr><td>1929</td><td>Che cos'è metafisica?</td><td>L'angoscia, il Nulla e il superamento della metafisica tradizionale</td></tr>
+          <tr><td>1935–36</td><td>L'origine dell'opera d'arte</td><td>L'arte come evento di verità e disvelamento dell'Essere</td></tr>
+          <tr><td>1936–38 (post. 1989)</td><td>Contributi alla filosofia (Dall'evento)</td><td>Ereignis; snodo decisivo della Kehre</td></tr>
+          <tr><td>1947</td><td>Lettera sull'"umanismo"</td><td>Critica dell'umanismo tradizionale; uomo come pastore dell'Essere</td></tr>
+          <tr><td>1953</td><td>Introduzione alla metafisica</td><td>Ripresa della domanda sull'Essere a partire dai Greci (corso del 1935)</td></tr>
+          <tr><td>1953</td><td>La questione della tecnica</td><td>Gestell e essenza non tecnica della tecnica moderna</td></tr>
+          <tr><td>1959</td><td>In cammino verso il linguaggio</td><td>Il linguaggio come casa dell'Essere</td></tr>
+          <tr><td>1976 (post.)</td><td>"Ormai solo un dio ci può salvare" (intervista allo Spiegel)</td><td>Bilancio autobiografico e riflessione sulla tecnica planetaria</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="glossario">
+  <div class="container">
+    <div class="sectiontag">06 — Lessico heideggeriano</div>
+    <h2 class="sectiontitle">Glossario con ricerca</h2>
+    <p class="sectionintro">Digita un termine, anche parziale, per filtrare le voci del glossario.</p>
+
+    <div class="search-box">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#8b1a1a" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input type="text" id="glossSearch" placeholder="Cerca un termine… es. Dasein, cura, Kehre">
+    </div>
+    <div id="glossCount"></div>
+    <dl class="gloss-grid" id="glossGrid"></dl>
+  </div>
+</section>
+
+<footer>
+  <p>App interattiva di ripasso · Ontologia fondamentale di Martin Heidegger</p>
+  <p class="sig">Prof. Ronzio</p>
+</footer>
+
+<script>
+  // MENU MOBILE (hamburger)
+  const navToggle = document.getElementById('navtoggle');
+  const navLinksEl = document.getElementById('navlinks');
+  navToggle.addEventListener('click', ()=>{
+    const isOpen = navLinksEl.classList.toggle('open');
+    navToggle.classList.toggle('open', isOpen);
+    navToggle.setAttribute('aria-expanded', isOpen);
+  });
+  navLinksEl.querySelectorAll('a').forEach(a=>{
+    a.addEventListener('click', ()=>{
+      navLinksEl.classList.remove('open');
+      navToggle.classList.remove('open');
+      navToggle.setAttribute('aria-expanded', 'false');
+    });
+  });
+
+  // EVIDENZIA LA VOCE DI MENU DELLA SEZIONE ATTIVA
+  const navAnchors = Array.from(navLinksEl.querySelectorAll('a'));
+  const sections = navAnchors.map(a=>document.getElementById(a.dataset.section)).filter(Boolean);
+  const setActive = (id)=>{
+    navAnchors.forEach(a=>a.classList.toggle('active', a.dataset.section===id));
+  };
+  const sectionObserver = new IntersectionObserver((entries)=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting) setActive(entry.target.id);
+    });
+  }, {rootMargin:'-45% 0px -50% 0px', threshold:0});
+  sections.forEach(sec=>sectionObserver.observe(sec));
+
+  // ACCORDION
+  document.querySelectorAll('.accordion-item').forEach(item=>{
+    const head = item.querySelector('.accordion-head');
+    const body = item.querySelector('.accordion-body');
+    head.addEventListener('click', ()=>{
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.accordion-item').forEach(other=>{
+        other.classList.remove('open');
+        other.querySelector('.accordion-body').style.maxHeight = null;
+      });
+      if(!isOpen){
+        item.classList.add('open');
+        body.style.maxHeight = body.scrollHeight + 'px';
+      }
+    });
+  });
+
+  // GLOSSARIO
+  const glossary = [
+    {t:"Sein (Essere)", d:"Il tema unico dell'intera filosofia di Heidegger: non un ente, ma ciò per cui ogni ente può manifestarsi come tale."},
+    {t:"Seiende (Ente)", d:"Ciò che è, in ogni sua forma: le cose, gli strumenti, gli altri, l'Esserci stesso, distinti dall'Essere che li rende possibili."},
+    {t:"Differenza ontologica", d:"La distinzione irriducibile tra l'Essere e gli enti, sistematicamente dimenticata dalla metafisica occidentale."},
+    {t:"Dasein (Esserci)", d:"Termine con cui Heidegger designa l'essere umano in quanto ente per cui il proprio essere è sempre in questione."},
+    {t:"In-der-Welt-sein (Essere-nel-mondo)", d:"Struttura originaria e unitaria dell'Esserci, mai scindibile in un soggetto isolato e un mondo esterno."},
+    {t:"Sorge (Cura)", d:"L'essere complessivo dell'Esserci, unità di gettatezza, progetto ed essere-presso-le-cose."},
+    {t:"Geworfenheit (Gettatezza)", d:"Il fatto che l'Esserci si trovi sempre già in una situazione, un mondo e un tempo non scelti."},
+    {t:"Verfallenheit (Decadenza)", d:"La tendenza dell'Esserci a disperdersi nella quotidianità inautentica del Si impersonale."},
+    {t:"Das Man (il Si impersonale)", d:"L'anonima dimensione pubblica in cui l'Esserci quotidiano si adegua a ciò che 'si fa' e 'si dice'."},
+    {t:"Angst (Angoscia)", d:"Tonalità emotiva priva di oggetto determinato, che spalanca l'Esserci sulla propria finitudine e sul Nulla."},
+    {t:"Sein-zum-Tode (Essere-per-la-morte)", d:"La possibilità più propria e ineludibile dell'Esserci, la cui anticipazione consapevole rende possibile l'autenticità."},
+    {t:"Gewissen (Voce della coscienza)", d:"Il richiamo silenzioso che chiama l'Esserci fuori dalla dispersione del Si impersonale verso sé stesso."},
+    {t:"Entschlossenheit (Risolutezza)", d:"L'assunzione autentica e consapevole delle proprie possibilità esistenziali più proprie."},
+    {t:"Zeitlichkeit (Temporalità)", d:"La struttura originaria e unitaria di futuro, stato-di-già-essere e presente, radice del senso dell'essere dell'Esserci."},
+    {t:"Ereignis (Evento)", d:"Nel pensiero tardo, l'accadere stesso dell'Essere che si dona e insieme si ritrae, mai riducibile a un fondamento fisso."},
+    {t:"Lichtung (Radura)", d:"L'apertura, lo spazio libero in cui gli enti possono manifestarsi e l'Essere può disvelarsi."},
+    {t:"Kehre (Svolta)", d:"Il mutamento di prospettiva nel pensiero di Heidegger a partire dagli anni Trenta, dall'analitica dell'Esserci alla storia dell'Essere."},
+    {t:"Gestell (Im-posizione)", d:"L'essenza della tecnica moderna: il modo storico di disvelamento che riduce ogni ente a riserva calcolabile e disponibile."},
+    {t:"Seinsvergessenheit (Oblio dell'Essere)", d:"La condizione della metafisica occidentale, che ha sistematicamente confuso l'Essere con gli enti."},
+    {t:"Destruktion (Distruzione)", d:"Il metodo con cui Heidegger intende decostruire criticamente la storia dell'ontologia per riportarla alle sue esperienze originarie."},
+    {t:"Alétheia (Verità come disvelamento)", d:"La concezione greca originaria della verità come non-nascondimento, prima della sua riduzione a corrispondenza tra proposizione e cosa."},
+    {t:"Geviert (Quadratura)", d:"Nel pensiero tardo, la figura dell'intreccio tra terra, cielo, divini e mortali entro cui l'uomo abita autenticamente il mondo."},
+    {t:"Gelassenheit (Serenità distaccata)", d:"L'atteggiamento di lasciar-essere le cose, proposto da Heidegger come alternativa al dominio calcolante della tecnica."}
+  ];
+
+  const grid = document.getElementById('glossGrid');
+  const count = document.getElementById('glossCount');
+  function renderGlossary(filter){
+    const f = filter.trim().toLowerCase();
+    grid.innerHTML='';
+    let shown=0;
+    glossary
+      .slice()
+      .sort((a,b)=>a.t.localeCompare(b.t,'it'))
+      .forEach(item=>{
+        const match = !f || item.t.toLowerCase().includes(f) || item.d.toLowerCase().includes(f);
+        if(match){
+          shown++;
+          const el = document.createElement('div');
+          el.className='gloss-item';
+          let title = item.t, desc = item.d;
+          if(f){
+            const reHighlight = (str)=>{
+              const idx = str.toLowerCase().indexOf(f);
+              if(idx===-1) return str;
+              return str.slice(0,idx)+'<mark>'+str.slice(idx,idx+f.length)+'</mark>'+str.slice(idx+f.length);
+            };
+            title = reHighlight(title);
+            desc = reHighlight(desc);
+          }
+          el.innerHTML = '<dt>'+title+'</dt><dd>'+desc+'</dd>';
+          grid.appendChild(el);
+        }
+      });
+    count.textContent = shown + ' voci su ' + glossary.length;
+  }
+  document.getElementById('glossSearch').addEventListener('input', e=>renderGlossary(e.target.value));
+  renderGlossary('');
+</script>
+
+</body>
+</html>
